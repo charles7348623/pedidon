@@ -1,0 +1,176 @@
+<!DOCTYPE html><html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Experiência 💘</title>  <style>
+    body {
+      margin: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      font-family: Arial, sans-serif;
+      background: radial-gradient(circle, #111, #000);
+      color: white;
+      overflow: hidden;
+      text-align: center;
+      transition: background 1s;
+    }
+
+    #screen1, #screen2 {
+      position: absolute;
+    }
+
+    h1 {
+      font-size: 2.2rem;
+      margin-bottom: 30px;
+    }
+
+    button {
+      padding: 15px 30px;
+      font-size: 18px;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      margin: 10px;
+    }
+
+    #yes { background-color: #4CAF50; color: white; }
+
+    #no {
+      background-color: #f44336;
+      color: white;
+      position: fixed;
+    }
+
+    #screen2 {
+      display: none;
+      width: 100%;
+      height: 100vh;
+      position: relative;
+    }
+
+    .frase {
+      position: absolute;
+      font-size: 18px;
+      opacity: 0;
+      animation: aparecer 2s forwards;
+    }
+
+    @keyframes aparecer {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .centerText {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%) scale(0.8);
+      font-size: 2rem;
+      opacity: 0;
+      transition: all 1s ease;
+    }
+
+    .heart {
+      position: absolute;
+      font-size: 20px;
+      animation: float 4s linear infinite;
+    }
+
+    @keyframes float {
+      from { transform: translateY(100vh); opacity: 1; }
+      to { transform: translateY(-10vh); opacity: 0; }
+    }
+
+  </style></head>
+<body>  <div id="screen1">
+    <h1>Hoje você é minha… ou vai fugir? 😏</h1>
+    <button id="yes">Sou sua</button>
+    <button id="no">Vou tentar fugir</button>
+  </div>  <div id="screen2">
+    <div id="finalText" class="centerText">Agora vem… minha cacheada 😏</div>
+  </div><audio id="clickSound" src="https://www.soundjay.com/buttons/sounds/button-16.mp3"></audio> <audio id="music" src="musica.mp3"></audio>
+
+  <script>
+    const noBtn = document.getElementById("no");
+    const yesBtn = document.getElementById("yes");
+    const screen1 = document.getElementById("screen1");
+    const screen2 = document.getElementById("screen2");
+    const clickSound = document.getElementById("clickSound");
+    const music = document.getElementById("music");
+    const finalText = document.getElementById("finalText");
+
+    let noClicks = 0;
+
+    function moveButton() {
+      clickSound.play();
+      noClicks++;
+
+      if (noClicks >= 6) {
+        noBtn.style.display = "none";
+        yesBtn.innerText = "Você não tem escolha 😏";
+        yesBtn.style.fontSize = "26px";
+        return;
+      }
+
+      const x = Math.random() * (window.innerWidth - noBtn.offsetWidth);
+      const y = Math.random() * (window.innerHeight - noBtn.offsetHeight);
+
+      noBtn.style.left = x + "px";
+      noBtn.style.top = y + "px";
+    }
+
+    noBtn.addEventListener("mouseover", moveButton);
+    noBtn.addEventListener("touchstart", moveButton);
+
+    const frases = [
+      "Só eu e você...",
+      "Sem fugir agora 😏",
+      "Você já tá envolvida...",
+      "Olha onde a gente chegou",
+      "Agora não tem volta ❤️"
+    ];
+
+    yesBtn.addEventListener("click", () => {
+      clickSound.play();
+
+      document.body.style.background = "black";
+      screen1.style.display = "none";
+      screen2.style.display = "block";
+
+      if (navigator.vibrate) navigator.vibrate([200,100,200]);
+
+      music.play();
+
+      // frases surgindo pelos cantos rápido
+      frases.forEach((texto, i) => {
+        setTimeout(() => {
+          const el = document.createElement("div");
+          el.classList.add("frase");
+          el.innerText = texto;
+          el.style.left = Math.random()*80 + "vw";
+          el.style.top = Math.random()*80 + "vh";
+          document.body.appendChild(el);
+        }, i * 600);
+      });
+
+      // depois entra a frase principal
+      setTimeout(() => {
+        finalText.style.opacity = 1;
+        finalText.style.transform = "translate(-50%, -50%) scale(1)";
+      }, 2500);
+
+      // corações
+      setInterval(() => {
+        const heart = document.createElement("div");
+        heart.classList.add("heart");
+        heart.innerText = "❤️";
+        heart.style.left = Math.random()*100 + "vw";
+        heart.style.fontSize = (Math.random()*25+10)+"px";
+        document.body.appendChild(heart);
+        setTimeout(()=>heart.remove(),4000);
+      },150);
+    });
+  </script></body>
+</html>
